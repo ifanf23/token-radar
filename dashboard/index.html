@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#radar">Skip to the radar</a>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/><path d="M16 2.6v4M16 25.4v4M2.6 16h4M25.4 16h4" stroke="currentColor" stroke-width="1.5"/></svg>
+      </span>
+      <div>
+        <h1>Token Radar</h1>
+        <p class="tagline">Protocols that record no token, priced from the market that already trades theirs.</p>
+      </div>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+</header>
+
+<main id="radar">
+
+  <section class="lede" aria-labelledby="lede-h">
+    <h2 id="lede-h" class="sr">What this board is</h2>
+    <p class="lede-body" id="lede-body"></p>
+    <dl class="figures" id="figures"></dl>
+  </section>
+
+  <section class="model" aria-labelledby="model-h">
+    <div class="sec-head">
+      <h2 id="model-h">The value model</h2>
+      <button type="button" class="disclose" id="model-toggle" aria-expanded="false" aria-controls="model-body">Show the arithmetic</button>
+    </div>
+    <p class="model-one" id="model-one"></p>
+    <div class="model-body" id="model-body" hidden>
+      <ol class="model-steps" id="model-steps"></ol>
+      <div class="fit-panel" id="fit-panel"></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filter and sort the board">
+    <div class="ctl">
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="ctl">
+      <label for="cat">Category</label>
+      <select id="cat"><option value="all">All categories</option></select>
+    </div>
+    <div class="ctl">
+      <label for="scope">Scope</label>
+      <select id="scope">
+        <option value="all">Every ranked protocol</option>
+        <option value="watchlist">Watchlist only</option>
+        <option value="early">Below the watchlist floor</option>
+        <option value="multichain">Multi-chain only</option>
+        <option value="hot">Rising this week</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="tvl">TVL, largest first</option>
+        <option value="growth">7-day change, best first</option>
+        <option value="age">Longest without a token</option>
+        <option value="ratio">Implied value per $ of TVL</option>
+        <option value="name">Name, A to Z</option>
+      </select>
+    </div>
+    <div class="ctl ctl-tail">
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="board-wrap" aria-labelledby="board-h">
+    <h2 id="board-h" class="sr">The ranked board</h2>
+    <div class="scroll">
+      <table class="board" id="board">
+        <thead>
+          <tr>
+            <th scope="col" class="c-rank">#</th>
+            <th scope="col" class="c-name">Protocol</th>
+            <th scope="col" class="c-cat">Category</th>
+            <th scope="col" class="c-num">TVL</th>
+            <th scope="col" class="c-num">7d</th>
+            <th scope="col" class="c-num">No token for</th>
+            <th scope="col" class="c-implied">Implied value</th>
+            <th scope="col" class="c-bar"><span class="sr">Share of the top value</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No protocol matches that. Widen the search or clear the category.</p>
+  </section>
+
+  <section class="live" aria-labelledby="live-h">
+    <div class="sec-head">
+      <h2 id="live-h">Already trading: the comparables</h2>
+      <p class="sub">These carry a token, so the board never prices them. Their market caps are the evidence the model is fitted on.</p>
+    </div>
+    <div class="live-grid" id="live-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <p id="provenance"></p>
+    <p class="caveat">A protocol's record showing no token is not proof it has none. An implied value is this board's own claim about what a token could be worth if the protocol's record held, never a prediction that one is issued, and never a promise from make.fun.</p>
+  </footer>
+
+</main>
+
+<aside class="drawer" id="drawer" hidden aria-labelledby="drawer-name" role="dialog" aria-modal="false">
+  <div class="drawer-inner">
+    <button type="button" class="close" id="drawer-close" aria-label="Close the detail view">&times;</button>
+    <div id="drawer-body"></div>
+  </div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
